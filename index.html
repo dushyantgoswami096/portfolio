@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dushyannt Goswami - Personal Assistant</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Embedded CSS -->
+    <style>
+        /* CSS Variables for the color palette and fonts */
+        :root {
+            --primary-bg-color: #0A192F; /* Dark Navy Blue */
+            --secondary-bg-color: #172A45; /* Lighter Accent Blue */
+            --text-color: #E6F1FF; /* Off-white */
+            --accent-color: #55AADD; /* A distinct blue for accents */
+            --font-family: 'Inter', sans-serif;
+            --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Basic Reset and Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--primary-bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            border-bottom: 1px solid var(--secondary-bg-color);
+        }
+
+        h1, h2 {
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 25, 47, 0.85); /* Semi-transparent background */
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--secondary-bg-color);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-toggle {
+            display: none; /* Hidden on desktop */
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        /* Header (Home) Section */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .typing-effect h1 {
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 2.5rem;
+            background-color: var(--accent-color);
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .header-image {
+            text-align: center;
+        }
+
+        .header-image img {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            border: 5px solid var(--accent-color);
+            box-shadow: 0 0 25px rgba(85, 170, 221, 0.4);
+            object-fit: cover;
+        }
+
+        /* About Me Section */
+        #about h2 {
+            text-align: center;
+        }
+        #about p {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* Testimonials Section */
+        #testimonials h2 {
+            text-align: center;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .testimonial {
+            background-color: var(--secondary-bg-color);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+        }
+        .testimonial blockquote {
+            font-style: italic;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 1rem;
+            margin: 0;
+        }
+        .testimonial footer {
+            margin-top: 1rem;
+            font-weight: 500;
+            text-align: right;
+            color: var(--accent-color);
+        }
+
+        /* Contact Me Section */
+        #contact h2 {
+            text-align: center;
+        }
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 4px;
+            border: 1px solid var(--secondary-bg-color);
+            background-color: #0A192F;
+            color: var(--text-color);
+            font-family: var(--font-family);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--accent-color);
+            color: var(--primary-bg-color);
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .submit-btn:hover {
+            background-color: #439dcc;
+        }
+
+        /* Form Feedback Message */
+        #form-message {
+            max-width: 600px;
+            margin: 1rem auto 0;
+            padding: 1rem;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: 500;
+            display: none; /* Hidden by default */
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        #form-message.success {
+            background-color: #28a745;
+            color: white;
+        }
+        #form-message.error {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        /* Footer */
+        footer.site-footer {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .header-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .header-image {
+                order: -1; /* Move image to the top on smaller screens */
+                margin-bottom: 3rem;
+            }
+            .typing-effect h1 {
+                font-size: 2rem;
+            }
+            .typing-cursor {
+                height: 2rem;
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Hide nav links */
+                flex-direction: column;
+                width: 100%;
+                background-color: var(--primary-bg-color);
+                position: absolute;
+                top: 60px; /* Position below navbar */
+                left: 0;
+                padding: 1rem 0;
+            }
+
+            .nav-links.active {
+                display: flex; /* Show when active */
+            }
+
+            .nav-links li {
+                margin: 1rem 0;
+                text-align: center;
+            }
+
+            .nav-toggle {
+                display: block; /* Show hamburger menu */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#home" class="nav-logo">Dushyannt G.</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact Me</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">☰</button>
+        </div>
+    </nav>
+
+    <!-- Header (Home) Section -->
+    <header id="home">
+        <div class="container">
+            <div class="header-content">
+                <!-- Left side: Typing Effect -->
+                <div class="typing-effect">
+                    <h1 id="typing-text"></h1><span class="typing-cursor"></span>
+                </div>
+                <!-- Right side: Image -->
+                <div class="header-image">
+                    <img src="https://placehold.co/400x400/55AADD/FFFFFF?text=Dushyannt" alt="Dushyannt Goswami">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- About Me Section -->
+        <section id="about">
+            <div class="container">
+                <h2>About Me</h2>
+                <p>
+                    I am a dedicated and highly organized Personal Assistant with over five years of experience in providing comprehensive administrative and personal support. My expertise lies in managing busy schedules, coordinating travel, and streamlining daily operations to enhance productivity. I am proficient in modern productivity tools and am committed to providing exceptional service with the utmost discretion and professionalism. My goal is to simplify your life so you can focus on what truly matters.
+                </p>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials">
+            <div class="container">
+                <h2>Testimonials</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial">
+                        <blockquote>
+                            "Dushyannt is a lifesaver. His attention to detail and proactive approach have transformed my workflow. I can't imagine managing my schedule without him."
+                        </blockquote>
+                        <footer>- Jane Doe, CEO of Tech Innovations</footer>
+                    </div>
+                    <div class="testimonial">
+                        <blockquote>
+                            "Professional, reliable, and incredibly efficient. Dushyannt handles every task with grace and precision. Highly recommended for anyone needing top-tier assistance."
+                        </blockquote>
+                        <footer>- John Smith, Freelance Consultant</footer>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Me Section -->
+        <section id="contact">
+            <div class="container">
+                <h2>Contact Me</h2>
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit</button>
+                </form>
+                <!-- Element for showing form feedback -->
+                <div id="form-message"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 Dushyannt Goswami. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Embedded JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- Mobile Navigation Toggle ---
+            const navToggle = document.getElementById('nav-toggle');
+            const navLinks = document.getElementById('nav-links');
+
+            navToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // Close mobile nav when a link is clicked
+            navLinks.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                }
+            });
+
+            // --- Typing Effect ---
+            const typingTextElement = document.getElementById('typing-text');
+            const phrases = [
+                "Hi, I am Dushyannt Goswami.",
+                "I am a personal assistant.",
+                "Ready to simplify your life."
+            ];
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                const currentPhrase = phrases[phraseIndex];
+
+                if (isDeleting) {
+                    // Deleting text
+                    typingTextElement.textContent = currentPhrase.substring(0, charIndex--);
+                } else {
+                    // Typing text
+                    typingTextElement.textContent = currentPhrase.substring(0, charIndex++);
+                }
+
+                let typeSpeed = isDeleting ? 75 : 150;
+
+                if (!isDeleting && charIndex === currentPhrase.length) {
+                    // Pause at the end of the phrase
+                    typeSpeed = 2000;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                }
+
+                setTimeout(type, typeSpeed);
+            }
+
+            // Start the typing effect
+            type();
+
+            // --- Contact Form Submission ---
+            const contactForm = document.getElementById('contact-form');
+            const formMessage = document.getElementById('form-message');
+
+            contactForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent page reload
+
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                // Simple validation
+                if (name === '' || email === '' || message === '') {
+                    showFormMessage('Please fill in all fields.', 'error');
+                    return;
+                }
+
+                // On successful validation
+                showFormMessage('Thank you! Your message has been sent.', 'success');
+                contactForm.reset(); // Clear the form fields
+            });
+
+            /**
+             * Displays a feedback message for the contact form.
+             * @param {string} message - The message to display.
+             * @param {string} type - 'success' or 'error'.
+             */
+            function showFormMessage(message, type) {
+                formMessage.textContent = message;
+                formMessage.className = type; // 'success' or 'error'
+                formMessage.style.display = 'block';
+                formMessage.style.opacity = 1;
+
+                // Fade out after 3 seconds
+                setTimeout(() => {
+                    formMessage.style.opacity = 0;
+                    // Hide element after transition
+                    setTimeout(() => {
+                        formMessage.style.display = 'none';
+                    }, 500);
+                }, 3000);
+            }
+        });
+    </script>
+
+</body>
+</html>
